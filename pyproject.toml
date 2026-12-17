@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mlscratch"
+version = "0.1.0"
+description = "Machine learning algorithms written from scratch in NumPy, animated as they learn."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Dylan Tombs" }]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "matplotlib>=3.7",
+  "imageio-ffmpeg>=0.4.9",
+  "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.5"]
+
+[project.scripts]
+mlscratch = "mlscratch.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mlscratch"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N"]
+ignore = ["N803", "N806", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore:Animation was deleted:UserWarning"]
